@@ -69,7 +69,7 @@ We will also enable IPv4 forwarding in `/etc/sysctl.conf` so that `rfvm1` will b
 
 The `/etc/rc.local` is also configured to always call a script to start the RFClient instance in `/root/run_rfclient.sh`.
 
-All these customizations, when structured like in the `rftest/config/rfvm1` folder will be read the the `rftest/create` script, that will create any number of LXC containers based on a basic template. You can read more about that in the [Creating your own virtual environment] page.
+All these customizations, when structured like in the `rftest/config/rfvm1` folder will be read the the `rftest/create` script, that will create any number of LXC containers based on a basic template. You can read more about that in the [Virtual environment creation](https://github.com/CPqD/RouteFlow/wiki/Virtual-environment-creation) page.
 
 
 # First steps
@@ -146,7 +146,7 @@ Now RouteFlow is ready. It's time to start our network. The setup looks like thi
 # Starting the network
 To make thinks simpler for everyone, we will simulate a virtual network and hosts :) However, we could as well be using a hardware switch and physical hosts for this. 
 
-The virtual hosts, b1 and b2, were [created with the testing environment] as LXC containers. We start them and create an Open vSwitch virtual switch, setting its datapath ID to 99 and adding the ports that connect it to our virtual hosts (b1 and b2). Finally, we instruct it to connect to our controller.
+The virtual hosts, b1 and b2, were [created with the default testing environment](https://github.com/CPqD/RouteFlow/wiki/Virtual-environment-creation) as LXC containers. We start them and create an Open vSwitch virtual switch, setting its datapath ID to 99 and adding the ports that connect it to our virtual hosts (b1 and b2). Finally, we instruct it to connect to our controller.
 
 If this were a real network, you'd be grabbing a switch, setting the controller address and connecting hosts to it, pretty much the steps we've performed.
 
