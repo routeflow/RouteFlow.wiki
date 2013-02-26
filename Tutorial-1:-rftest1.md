@@ -69,7 +69,7 @@ We will also enable IPv4 forwarding in `/etc/sysctl.conf` so that `rfvm1` will b
 
 The `/etc/rc.local` is also configured to always call a script to start the RFClient instance in `/root/run_rfclient.sh`.
 
-All these customizations, when structured like in the `rftest/config/rfvm1` folder will be read the the `rftest/create` script, that will create any number of LXC containers based on a basic template. You can read more about that in the [Virtual environment creation](https://github.com/CPqD/RouteFlow/wiki/Virtual-environment-creation) page.
+All these customizations, when structured like in the `rftest/config/rfvm1` folder will be read the the `rftest/create` script, that will create any number of LXC containers based on a basic template. You can read more about that in the [virtual environment creation page](https://github.com/CPqD/RouteFlow/wiki/Virtual-environment-creation).
 
 
 # First steps
