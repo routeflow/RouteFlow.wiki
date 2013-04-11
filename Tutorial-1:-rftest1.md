@@ -5,7 +5,7 @@ We are simulating the following scenario:
 
 ![The scenario simulated in rftest1](images/rftest1_scenario.png)
 
-There are two hosts, b1 and b2, connected to a gateway. This gateway will be the OpenFlow switch.
+There are two hosts, b1 and b2, connected to a gateway. This gateway will be the OpenFlow switch acting as a router.
 
 # Creating our virtual gateway
 In RouteFlow a virtual machine represents an OpenFlow switch. Whatever happens with the routing and ARP tables of this virtual machine is replicated in the switch. The RFClient is responsible for listening to events in these tables and informing the RFServer.
@@ -45,8 +45,8 @@ The `config` file will declare the interfaces we need in LXC:
 lxc.utsname = rfvm1
 lxc.network.type = veth
 lxc.network.flags = up
-lxc.network.veth.pair = rfvm1.0
 lxc.network.hwaddr = 12:a0:a0:a0:a0:a0
+lxc.network.link=lxcbr0
 
 lxc.network.type = veth
 lxc.network.flags = up
@@ -57,10 +57,9 @@ lxc.network.type = veth
 lxc.network.flags = up
 lxc.network.veth.pair = rfvm1.2
 lxc.network.hwaddr = 12:a2:a2:a2:a2:a2
-
 ...
 lxc.rootfs = /var/lib/lxc/rfvm1/rootfs
-lxc.mount = /var/lib/lxc/rfvm1/fstab
+lxc.mount  = /var/lib/lxc/rfvm1/fstab
 ...
 ```
 This should be standard for all setups. The names and hardware address will need to be changed for different setups. The hardware address for the first interface (`rfvm1.0`) will be used as the ID of the RFClient instance. In this case, it will be `12A0A0A0A0A0`. The `rootfs` and `mount` properties also have to be consistent with the location of the container (it will usually be `/var/lib/lxc`).
@@ -75,16 +74,17 @@ All these customizations, when structured like in the `rftest/config/rfvm1` fold
 # First steps
 A few things to know about the `rftest1` script:
 * Everything must be executed as root
-* We might want to execute the test using POX or NOX as the controller
-* There's function called `wait_port_listen` that blocks execution until a server starts listening on a given port.
+* There's function called `wait_port_listen` that blocks execution until a socket starts listening on a given port.
 * And there's another function, called `reset`, that clears everything up before a test. We'll detail later which steps this funcions takes.
-* Yep, there are a couple other functions in the script, but they are there to help the other or provide pretty output.
+* There are a couple other functions in the script, but they are there to help the other or provide pretty output.
 
-The first thing we want to do is reset our testing environment, to clear anything that might have happened in previous runs. For that, we will call our `reset` function, with `1` as its argument, indicating that we want to start what's needed to run Open vSwtich.
+The first thing we want to do is reset our testing environment, to clear anything that might have happened in previous runs and would interfere with our current run. For that, we will call our `reset` function, with `1` as its argument, indicating that we are starting the script.
 
 We will also trap a the INT signal, so that our script closes and clears everything when we press `CTRL+C`.
 
-Then we start MongoDB. It's used by our modules as a database and IPC (inter-process communication) server. We start the server and wait for it to become ready.
+Then we configure the `lxcbr0` bridge. It will be responsible for connecting the management interfaces of the LXC containers.
+
+After that's done, the MongoDB server is configured to listen on this bridge, so the LXC containers can connect to the RouteFlow architecture.
 
 And now, we go on to the interesting part.
 
@@ -113,11 +113,11 @@ For now, this is what our setup looks like:
 ![Setup state (a)](images/rftest1a.png)
 
 # Starting RouteFlow
-Now we need to start the controller we want. It might be POX or NOX (more will come in the future). Along with the controller, we will start the RFProxy application, that's just a common application in the controllers.
+Now we need to start the controller we want. Along with the controller, we will start the RFProxy application, that's just a common application in the controllers. For now, there's only support a POX RFProxy. Floodlight and Ryu support are coming soon, and the the NOX implementation is deprecated.
 
-POX and NOX have their own command-line syntax. We ask the log level to be INFO, so that the user is informed of interesting events when learning about RouteFlow. You can change that if you want.
+We ask the log level to be INFO, so that the user is informed of interesting events when learning about RouteFlow. You can change that if you want more or less messages.
 
-Again, we wait for the controller to start listening, and then we will start the RFServer. For the RFServer, we need a configuration file, telling RouteFlow how to map the virtual environment to the physical one.
+Now we wait for the controller to start listening, and then we will start the RFServer. For the RFServer we need a configuration file, telling RouteFlow how to map the virtual environment to the physical one.
 
 ## Configuration file
 For rftest1, this file looks like this:
@@ -136,7 +136,7 @@ Once we've started RFServer, we need to establish a fast link between the contro
 
 This is done so that ARP, ICMP and routing packets (OSFP, BGP, RIP...) are directly forwarded to the RFClient instances running in the containers, without the need to go through RFServer. However, RFServer controls this link. By default, whenever a RFClient instance is associated with a switch, it will allow this forwarding to happen. This links is implemented using a bridge called the RouteFlow virtual switch (RFVS).
 
-We will use an Open vSwitch bridge as our RFVS. Its datapath ID is `7266767372667673` (`RFVSRFVS` in ASCII hex encoding :). Any datapath ID starting with `72667673` will be considered an RFVS, and you can have any number of RFVS. We need to connect it to our controller (at `tcp:127.0.0.1:6633` in our case), that will be responsible for forwarding packets between the data plane (switches) and the virtual control plane (containers).
+We will use an Open vSwitch bridge as our RFVS. Its name is `dp0` and its datapath ID is `7266767372667673` (`RFVSRFVS` in ASCII hex encoding :). Any datapath ID starting with `72667673` will be considered an RFVS, and you can have any number of RFVS. We need to connect it to our controller (at `tcp:127.0.0.1:6633` in our case), that will be responsible for forwarding packets between the data plane (switches) and the virtual control plane (containers).
 
 When a physical-to-virtual, switch-to-RFClient match is made, RFServer instructs the RFClient instance to send a specific mapping packet through its interfaces that will go through the RFVS and arrive at the RFProxy. Once that happens, RFProxy informs RFServer about how the RFClient instance is connected to the RFVS. By default, RFServer will configure RFProxy to forward packets between that RFClient instance and the switch to which it's associated. This control is part of the RouteFlow architecture, since the RFServer is supposed to be a central point for controlling the network.
 
@@ -146,7 +146,7 @@ Now RouteFlow is ready. It's time to start our network. The setup looks like thi
 # Starting the network
 To make thinks simpler for everyone, we will simulate a virtual network and hosts :) However, we could as well be using a hardware switch and physical hosts for this. 
 
-The virtual hosts, b1 and b2, were [created with the default testing environment](https://github.com/CPqD/RouteFlow/wiki/Virtual-environment-creation) as LXC containers. We start them and create an Open vSwitch virtual switch, setting its datapath ID to 99 and adding the ports that connect it to our virtual hosts (b1 and b2). Finally, we instruct it to connect to our controller.
+The virtual hosts, b1 and b2, were [created with the default testing environment](https://github.com/CPqD/RouteFlow/wiki/Virtual-environment-creation) as LXC containers. We start them and create an Open vSwitch virtual switch, setting its name to `switch1` and its datapath ID to 99. Then we set the ports that connect it to our virtual hosts (b1 and b2) and instruct it to connect to our controller.
 
 If this were a real network, you'd be grabbing a switch, setting the controller address and connecting hosts to it, pretty much the steps we've performed.
 
@@ -158,11 +158,11 @@ After `rftest1` is ready, login to `rfvm1`:
 ```
 $ sudo lxc-console -n rfvm1
 ```
-The password/user is root/root.
+The password/user is ubuntu/ubuntu.
 
 The routing table will be:
 ```
-root@rfvm1:~# route -n
+ubuntu@rfvm1:~$ sudo sudo route -n
 Kernel IP routing table
 Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 172.31.1.0      0.0.0.0         255.255.255.0   U     0      0        0 eth1
@@ -172,7 +172,7 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 
 And the ARP table:
 ```
-root@rfvm1:~# arp -a
+ubuntu@rfvm1:~$ sudo arp -a
 ? (192.169.1.1) at aa:48:2d:aa:da:41 [ether] on eth0
 ```
 
@@ -180,11 +180,11 @@ Now login to `b1`:
 ```
 $ sudo lxc-console -n b1
 ```
-The password/user is root/root.
+The password/user is ubuntu/ubuntu.
 
 `b1` is `172.31.1.2`. You can try to ping `172.31.2.2` and see:
 ```
-root@b1:~# ping 172.31.2.2
+ubuntu@b1:~$ ping 172.31.2.2
 PING 172.31.2.2 (172.31.2.2): 56 data bytes
 64 bytes from 172.31.2.2: icmp_seq=0 ttl=63 time=57.793 ms
 64 bytes from 172.31.2.2: icmp_seq=1 ttl=64 time=0.179 ms
@@ -200,7 +200,7 @@ The first ping takes a lot longer because it needs to go through the RouteFlow a
 
 If you go back to `rfvm1`, the ARP table will be:
 ```
-root@rfvm1:~# arp -a
+ubuntu@rfvm1:~$ sudo arp -a
 ? (172.31.1.2) at 02:b1:b1:b1:b1:b1 [ether] on eth1
 ? (192.169.1.1) at aa:48:2d:aa:da:41 [ether] on eth0
 ? (172.31.2.2) at 02:b2:b2:b2:b2:b2 [ether] on eth2
@@ -208,7 +208,7 @@ root@rfvm1:~# arp -a
 
 We can also check the RFClient log:
 ```
-root@rfvm1:~# cat /var/log/rfclient.log 
+ubuntu@rfvm1:~$ sudo cat /var/log/rfclient.log 
 Loaded interface eth1
 Loaded interface eth2
 FLAG 1
