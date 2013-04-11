@@ -10,7 +10,7 @@ To **create a virtual environment for your own network**, take a look at the [vi
 
 For an **in-depth look** into RouteFlow's mapping of VMs (RFClients) to OpenFlow switches, see the **[association algorithm](https://github.com/CPqD/RouteFlow/wiki/Association-algorithm)**.
 
-And finally, check out projects and things you can do to **[contribute to RouteFlow!](https://github.com/CPqD/RouteFlow/wiki/Contribute-to-RouteFlow!)**.
+And finally, check out projects and things you can do to **[contribute to RouteFlow](https://github.com/CPqD/RouteFlow/wiki/Contribute-to-RouteFlow!)!**.
 
 We'll be including some new pages soon:
 * Parts from the RouteFlow README
