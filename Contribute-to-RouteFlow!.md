@@ -103,6 +103,8 @@ Explore Redis as native pub/sub NoSQL DB (datastructure-oriented) as alternative
 
 ### Study EXA BGP as "routing engine"
 
+***
+
 # Ongoing
 ### Real-world scalability
 Investigate the scalability of RouteFlow among different dimensions under real-world conditions. Experimental validation in a meso scale testbed infrastructure.
