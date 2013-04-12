@@ -1,4 +1,10 @@
-We devised a configuration approach that would also serve as the basis for allowing multiple controllers to manage the network and ease arbitrary mappings beyond 1:1. 
+> This page is being written and still needs more technical details
+
+RouteFlow uses a configuration system that serves as the basis for allowing:
+* Any virtual machine interface to be associated with any OpenFlow switch
+* Arbitrary virtual interface to switch port mappings beyond 1:1
+* Multiple controllers to manage the network
+
 In this approach, the network administrator is required to inform RouteFlow about the desired mapping. This configuration is loaded and stored in a MongoDB collection. The table below details the possible states a mapping entry can assume:
 
 Format                                                              | Type
