@@ -1,3 +1,5 @@
+> This tutorial is incomplete and still being written
+
 This tutorial assumes you've read the [first one](https://github.com/CPqD/RouteFlow/wiki/Tutorial-1:-rftest1). We will not go into much detail about the basic steps, instead we will focus on configuring a more complex setup with OSPF and using Mininet as a simulation tool.
 
 # Our scenario
