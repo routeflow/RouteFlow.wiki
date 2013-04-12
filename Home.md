@@ -4,9 +4,9 @@ If you want to **get started**, check the **[first tutorial](https://github.com/
 
 Take a look at the **[second tutorial](https://github.com/CPqD/RouteFlow/wiki/Tutorial-2:-rftest2)** for a more **advanced setup**. It features a **four-router OSPF setup**. It's still being written.
 
-If you want to peek into how RouteFlow works, try the **[web interface](https://github.com/CPqD/RouteFlow/wiki/The-web-interface)**.
-
 To create a virtual environment for **your own network**, take a look at the **[virtual environment creation tutorial](https://github.com/CPqD/RouteFlow/wiki/Virtual-environment-creation)**.
+
+If you want to peek into how RouteFlow works, try the **[web interface](https://github.com/CPqD/RouteFlow/wiki/The-web-interface)**.
 
 For an **in-depth look** into RouteFlow's mapping of VMs (RFClients) to OpenFlow switches, see the **[association algorithm](https://github.com/CPqD/RouteFlow/wiki/Association-algorithm)**.
 
