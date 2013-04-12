@@ -2,7 +2,7 @@ Welcome to the RouteFlow wiki!
 
 If you want to **get started**, check the **[first tutorial](https://github.com/CPqD/RouteFlow/wiki/Tutorial-1:-rftest1)**.
 
-Take a look at the **[second tutorial](https://github.com/CPqD/RouteFlow/wiki/Tutorial-1:-rftest1)** for a more **advanced setup**. It features a **four-router OSPF setup**. It's still being written.
+Take a look at the **[second tutorial](https://github.com/CPqD/RouteFlow/wiki/Tutorial-2:-rftest2)** for a more **advanced setup**. It features a **four-router OSPF setup**. It's still being written.
 
 If you want to peek into how RouteFlow works, try the **[web interface](https://github.com/CPqD/RouteFlow/wiki/The-web-interface)**.
 
