@@ -13,7 +13,7 @@ For an **in-depth look** into RouteFlow's mapping of VMs (RFClients) to OpenFlow
 And finally, check out projects and things you can do to **[contribute to RouteFlow](https://github.com/CPqD/RouteFlow/wiki/Contribute-to-RouteFlow)**!
 
 We'll be including some new pages soon:
-* Parts from the RouteFlow README
 * A guide on how to split RouteFlow components in a distributed fashion
 * A guide on porting RFProxy to other controllers
 * Contribution guidelines (mostly for code contributions)
+* Literature related to RouteFlow (papers, presentations...)
