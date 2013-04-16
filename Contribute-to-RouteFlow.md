@@ -103,6 +103,10 @@ Explore Redis as native pub/sub NoSQL DB (datastructure-oriented) as alternative
 
 ### Study EXA BGP as "routing engine"
 
+### Investigate adding support for OVSDB protocol
+OpenFlow allows management of switch forwarding tables. However, there are various configuration options on a switch that cannot be managed such as setting OpenFlow controllers, or managing virtual interfaces. In particular, we currently use the ovs-vsctl tool in the rftest scripts to configure RFVS instances. If RFServer supported OVSDB directly, this would allow RouteFlow to dynamically add and remove ports from RFClient VMs without requiring RouteFlow to be restarted.  
+OVSDB post (+IETF Draft): http://networkheresy.com/2012/09/15/remembering-the-management-plane/
+
 ***
 
 # Ongoing
