@@ -107,6 +107,8 @@ Explore Redis as native pub/sub NoSQL DB (datastructure-oriented) as alternative
 OpenFlow allows management of switch forwarding tables. However, there are various configuration options on a switch that cannot be managed such as setting OpenFlow controllers, or managing virtual interfaces. In particular, we currently use the ovs-vsctl tool in the rftest scripts to configure RFVS instances. If RFServer supported OVSDB directly, this would allow RouteFlow to dynamically add and remove ports from RFVS instances (and map those to new ports on VMs) without requiring RouteFlow to be restarted.  
 OVSDB post (+IETF Draft): http://networkheresy.com/2012/09/15/remembering-the-management-plane/
 
+### Create a more serious and configurable version of rfweb. This includes making web tools for creating and managing the configuration on the fly.
+
 ***
 
 # Ongoing
@@ -125,7 +127,8 @@ For even smaller changes, see TODO markings in the files.
 * Tests and instructions for other virtualization environments
 * Let the RFServer order the RFClient to set the VM's non-administrative interfaces to the same MAC Address
 * Create a verbose mode for RFServer
-* Configuration arguments for RFServer, RFClient and RFProxy
+* Configuration arguments for RFServer, RFClient and RFProxy (partially implemented)
+* Make the messages prettier in rfweb
 
 ***
 
