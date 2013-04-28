@@ -107,7 +107,7 @@ Once the container is configured, we start it.
 
 Now we need a way to connect the containers to our host that is running the database server. For that we will create an Open vSwitch bridge, connecting the management interfaces in the containers to our host system (in this case, only `eth0` in `rfvm1`). We give this bridge the name `br0` and the address `192.169.1.1` at the host.
 
-> This address is hardcoded in `rflib/defs.h` for the RFClient and the NOX version of RFProxy, and `rflib/defs.py` for RFServer and the POX version o RFProxy. This is not how it should be, and we make this a command-line argument in the future. For now, if you need to change it, you will have to mess with these files.
+> This address is hardcoded in `rflib/defs.h` for the RFClient and the NOX version of RFProxy, and `rflib/defs.py` for RFServer and the POX version of RFProxy. This is not how it should be, and we make this a command-line argument in the future. For now, if you need to change it, you will have to mess with these files.
 
 For now, this is what our setup looks like:
 ![Setup state (a)](images/rftest1a.png)
