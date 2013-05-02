@@ -15,7 +15,7 @@ For our purposes, we will employ an LXC container, a lightweight virtualization 
 You can check the [parts that we will customize](https://github.com/CPqD/RouteFlow/tree/master/rftest/config/rfvm1) in the default LXC container. 
 
 In order for our switch to behave as a gateway, connecting two hosts in two different subnetworks, it needs to have two interfaces, one in each network:
-```
+```-
 auto lo
 iface lo inet loopback
 
@@ -41,7 +41,7 @@ The interfaces that matter to us are:
 * `eth2`: The second interface, representing port 2 of the OpenFlow switch, connected to host `b2`
 
 The `config` file will declare the interfaces we need in LXC:
-```
+```-
 lxc.utsname = rfvm1
 lxc.network.type = veth
 lxc.network.flags = up
@@ -95,7 +95,7 @@ Now we need to configure the `rfvm1` LXC container that will run as our RFClient
 3. Create a script to start RFClient.
 
 The script created in step 3 is something like this:
-```
+```bash
 #!/bin/sh
 sleep 5
 /opt/rfclient/rfclient > /var/log/rfclient.log
@@ -121,7 +121,7 @@ Now we wait for the controller to start listening, and then we will start the RF
 
 ## Configuration file
 For rftest1, this file looks like this:
-```
+```-
 vm_id,vm_port,ct_id,dp_id,dp_port
 12A0A0A0A0A0,1,0,99,1
 12A0A0A0A0A0,2,0,99,2
@@ -155,13 +155,13 @@ This is our final setup:
 
 # The results
 After `rftest1` is ready, login to `rfvm1`:
-```
+```bash
 $ sudo lxc-console -n rfvm1
 ```
 The password/user is ubuntu/ubuntu.
 
 The routing table will be:
-```
+```bash
 ubuntu@rfvm1:~$ sudo sudo route -n
 Kernel IP routing table
 Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
@@ -171,35 +171,36 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 ```
 
 And the ARP table:
-```
+```bash
 ubuntu@rfvm1:~$ sudo arp -a
 ? (192.169.1.1) at aa:48:2d:aa:da:41 [ether] on eth0
 ```
 
 Now login to `b1`:
-```
+```bash
 $ sudo lxc-console -n b1
 ```
 The password/user is ubuntu/ubuntu.
 
 `b1` is `172.31.1.2`. You can try to ping `172.31.2.2` and see:
-```
-ubuntu@b1:~$ ping 172.31.2.2
-PING 172.31.2.2 (172.31.2.2): 56 data bytes
-64 bytes from 172.31.2.2: icmp_seq=0 ttl=63 time=57.793 ms
-64 bytes from 172.31.2.2: icmp_seq=1 ttl=64 time=0.179 ms
-64 bytes from 172.31.2.2: icmp_seq=2 ttl=64 time=0.187 ms
-64 bytes from 172.31.2.2: icmp_seq=3 ttl=64 time=0.149 ms
-64 bytes from 172.31.2.2: icmp_seq=4 ttl=64 time=0.192 ms
+```bash
+ubuntu@b1:~$ ping -c 5 172.31.2.2     
+PING 172.31.2.2 (172.31.2.2) 56(84) bytes of data.
+64 bytes from 172.31.2.2: icmp_req=1 ttl=63 time=29.5 ms
+64 bytes from 172.31.2.2: icmp_req=2 ttl=63 time=15.4 ms
+64 bytes from 172.31.2.2: icmp_req=3 ttl=63 time=51.7 ms
+64 bytes from 172.31.2.2: icmp_req=4 ttl=63 time=40.7 ms
+64 bytes from 172.31.2.2: icmp_req=5 ttl=63 time=37.6 ms
+
 --- 172.31.2.2 ping statistics ---
-5 packets transmitted, 5 packets received, 0% packet loss
-round-trip min/avg/max/stddev = 0.149/11.700/57.793/23.047 ms
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 15.442/35.020/51.702/12.089 ms
 ```
 
 The first ping takes a lot longer because it needs to go through the RouteFlow architecture. Once the flows have been learned by RFClient and installed to the hardware by the RFServer and RFProxy, it will become much faster.
 
 If you go back to `rfvm1`, the ARP table will be:
-```
+```bash
 ubuntu@rfvm1:~$ sudo arp -a
 ? (172.31.1.2) at 02:b1:b1:b1:b1:b1 [ether] on eth1
 ? (192.169.1.1) at aa:48:2d:aa:da:41 [ether] on eth0
@@ -207,7 +208,7 @@ ubuntu@rfvm1:~$ sudo arp -a
 ```
 
 We can also check the RFClient log:
-```
+```bash
 ubuntu@rfvm1:~$ sudo cat /var/log/rfclient.log 
 Loaded interface eth1
 Loaded interface eth2
@@ -220,7 +221,7 @@ netlink->RTM_NEWNEIGH: ip=172.31.1.2, mac=2:b1:b1:b1:b1:b1
 ```
 
 And the installed flows can be seen in the switch:
-```
+```bash
 $ sudo ovs-ofctl dump-flows switch1
 ...
  cookie=0x0, duration=204.649s, table=0, n_packets=0, n_bytes=0, idle_timeout=300,priority=32800,ip,dl_dst=12:a1:a1:a1:a1:a1,nw_dst=172.31.2.2 actions=mod_dl_src:12:a1:a1:a1:a1:a1,mod_dl_dst:02:b2:b2:b2:b2:b2,output:2
