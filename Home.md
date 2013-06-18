@@ -10,10 +10,9 @@ If you want to peek into how RouteFlow works, try the **[web interface](https://
 
 For an **in-depth look** into RouteFlow's mapping of VMs (RFClients) to OpenFlow switches, see the **[association algorithm](https://github.com/routeflow/RouteFlow/wiki/Association-algorithm)**.
 
-And finally, check out **[ideas and projects](https://github.com/routeflow/RouteFlow/wiki/Contribute-to-RouteFlow)** and how you can **[contribute to RouteFlow](https://github.com/routeflow/RouteFlow/wiki/Contribution-guidelines)**.
+And finally, check out **[ideas and projects](https://github.com/routeflow/RouteFlow/wiki/Projects-and-ideas-for-RouteFlow)** and how you can **[contribute to RouteFlow](https://github.com/routeflow/RouteFlow/wiki/Contribution-guidelines)**.
 
 We'll be including some new pages soon:
 * A guide on how to split RouteFlow components in a distributed fashion
 * A guide on porting RFProxy to other controllers
-* Contribution guidelines (mostly for code contributions)
 * Literature related to RouteFlow (papers, presentations...)
