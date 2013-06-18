@@ -8,7 +8,7 @@ Development in the core repository should center around the following trees:
 
 Tags will specify a frozen interface between core RF code and RFProxy implementations. Periodically, a new version of RouteFlow will be tagged. A tag will never be modified. RFProxy implementations can then base against a particular tag, and will always work with it.
 
-Submissions to the master branch will be reviewed by a core team. Code will not be accepted here unless the community accepts the code quality (specific criteria will defined). Submitters are encouraged to keep patches small to assist code review.
+Submissions to the master branch will be reviewed by a core team. Code will not be accepted here unless the community accepts the code quality (specific criteria will defined). Submitters are encouraged to keep patches small to assist code review. In addition, by contributing code by any means (e.g., E-Mail, pull request, isse tracking system), submitters accept the terms of the related open source initiative licenses and hold responsible for any copyright issues of the submitted code.
 
 New features will be developed separately by a submitter. This may be maintained in one of three ways based on the stability and quality of the code:
 * On submitter’s **fork** (if development is particularly new or frequent)
@@ -39,4 +39,4 @@ RFProxy implementations should include a branch or tag with the same MAJOR.MINOR
 Scripts in the main RouteFlow distribution will be responsible for automatically downloading and building the appropriate RFProxy implementation requested by the user, respecting version numbers.
 
 ## Patch submission
-Before performing some work on RouteFlow, it is recommended that developers send an email to the RouteFlow mailing-list or report an issue in GitHub to discuss the changes. This way, the community can give feedback on the approach. Final patch-sets should be sent as a pull-request on GitHub. Each patch should only make a single logical. Code tidy-ups should be separate from functional changes. Lots of small patches is preferred over sending one large patch. Pull requests to master should be tested by the submitter to ensure that there are no functionality regressions.
+Before performing some work on RouteFlow, it is recommended that developers send an email to the RouteFlow mailing-list or report an issue in GitHub to discuss the changes. This way, the community can give feedback on the approach. Final patch-sets should be sent as a pull-request on GitHub. Each patch should only make a single logical. Code tidy-ups should be separate from functional changes. Lots of small patches is preferred over sending one large patch. Pull requests to master should be tested by the submitter to ensure that there are no functionality regressions. In addition, by submitting code by any means to the RouteFlow project
