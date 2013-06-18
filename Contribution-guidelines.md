@@ -1,4 +1,4 @@
-> This document is still being written and structured, and so it is subject to changes.
+> This page is based on Joe Stringer's proposal and it's still being written and structured. Contributions and suggestions are welcome.
 
 # Summary
 Development in the core repository should center around the following trees:
