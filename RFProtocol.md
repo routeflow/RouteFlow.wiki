@@ -26,12 +26,14 @@ The RFProtocol file defines the structure for the messages, and the msgen.py scr
 * i64 - 64-bit integer
 * mac - 48-bit MAC address
 * ip - IPv4 or IPv6 address
-* match - RouteFlow "match" structure
-* action - RouteFlow "action" structure
-* option - RouteFlow "option" structure
+* match - RouteFlow [match](https://github.com/routeflow/RouteFlow/blob/master/rflib/types/Match.hh) structure
+* action - RouteFlow [action](https://github.com/routeflow/RouteFlow/blob/master/rflib/types/Action.hh) structure
+* option - RouteFlow [option](https://github.com/routeflow/RouteFlow/blob/master/rflib/types/Option.hh) structure
 * match[] - Array of matches
 * action[] - Array of actions
 * option[] - Array of options
+
+Matches, Actions and Options are examples of [TLV](https://github.com/routeflow/RouteFlow/blob/master/rflib/types/TLV.hh) structures with associated types.
 
 ## RouteMod
 
