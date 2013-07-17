@@ -32,3 +32,22 @@ The RFProtocol file defines the structure for the messages, and the msgen.py scr
 * match[] - Array of matches
 * action[] - Array of actions
 * option[] - Array of options
+
+## RouteMod
+
+RouteMod is a special kind of message that is meant to abstract away OpenFlow protocol specifics, and provide a higher-level interface for configuring flow tables. Below is the structure:
+
+    RouteMod
+        i8 mod
+        i64 id
+        match[] matches
+        action[] actions
+        option[] options
+
+* ``mod`` is RMT_ADD, RMT_MODIFY or RMT_DELETE, to add, change or remove flow table entries.
+* ``id`` is the ID of the destination switch.
+* ``matches`` is a list of TLVs to describe what to match on for this entry, eg IPv4 or IPv6 address, transport port, etc.
+* ``actions`` is a list of TLVs describing actions to undertake. The most common are to rewrite ethernet addresses or output.
+* ``options`` is a list of TLVs describing additional parameters. Currently, this includes the priority, timeouts and controller ID.
+
+TLVs consist of a type, a length and a value. The type is 8-bit, with the highest (MSB) bit indicating whether the TLV is allowed to be ignored. Values <= 127 must be enacted, or the entry must be dropped. Values >=128 indicate that the TLV may be ignored and the rest of the message carried out. Optional values should also be logged by RFProxy if they are ignored.
