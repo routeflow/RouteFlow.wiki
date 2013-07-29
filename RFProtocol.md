@@ -52,6 +52,6 @@ RouteMod is a special kind of message that is meant to abstract away OpenFlow pr
 * ``actions`` is a list of TLVs describing actions to undertake. The most common are to rewrite ethernet addresses or output.
 * ``options`` is a list of TLVs describing additional parameters. Currently, this includes the priority, timeouts and controller ID.
 
-TLVs consist of a type, a length and a value. The type is 8-bit, with the highest (MSB) bit indicating whether the TLV is allowed to be ignored. Values <= 127 must be enacted, or the entry must be dropped. Values >=128 indicate that the TLV may be ignored and the rest of the message carried out. Optional values should also be logged by RFProxy if they are ignored.
+TLVs consist of a type, a length and a value. The type is 8-bit, with the highest (MSB) bit indicating whether the TLV is allowed to be ignored. Values <= 127 must be enacted, else the entire message must be ignored. Values >=128 indicate that the TLV may be ignored and the rest of the message carried out. Optional values should also be logged by RFProxy if they are ignored.
 
 When RFMT_IPV4 or RFMT_IPV6 matches are used, we serialise the IP address and prefix back-to-back, in network byte-order. See the header file for more information.
