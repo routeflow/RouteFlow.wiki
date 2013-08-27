@@ -9,7 +9,13 @@
 * Sign your patches off to indicate you have the right to submit the code.
 * Send a pull request on GitHub so the community can review the changes.
 
-## Developer's Certificate of Origin
+## Signing Off Patches
+
+The sign-off line at the end of a patch indicates that you agree to the Developer's Certificate of Origin. It can be added by using the ``-s`` option when committing code from git, or by adding a line in the following form at the end of the commit message:
+
+    Signed-off-by: Full Name <email@address.com>
+
+### Developer's Certificate of Origin
 
 To help track the author of a patch as well as the submission chain, and be clear that the developer has authority to submit a patch for inclusion in RouteFlow, please sign off your work.  The sign off
 certifies the following:
