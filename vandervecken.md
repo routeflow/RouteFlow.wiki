@@ -15,8 +15,12 @@ Vandervecken is known to work on at least (any OF1.3 switch, preferably with mul
 * NoviFlow 1132
 * Corsa DP6420
 
+## Projects and publications
+
+* CARDIGAN (REANNZ, New Zealand) - distributed router: http://conferences.sigcomm.org/sigcomm/2013/papers/hotsdn/p169.pdf
+* FRONT LINE ASSEMBLY (ESNet, USA) - ESnet SDX:Multi-continent SDN BGP peering: https://events.nordu.net/plugins/servlet/conference-attachment/talks/212/386
+
 ## Further documentation
 
 * Simple configuration cookbook: https://docs.google.com/document/d/1r2QbRRTbq9ilpmPQSwg4MhbBTx3F5I1Jx0E4osqnsro/edit?usp=sharing
-
 
