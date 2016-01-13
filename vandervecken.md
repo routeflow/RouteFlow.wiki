@@ -18,7 +18,7 @@ You can also clone RouteFlow and ryu-rfpoxy (using the vandervecken branch) if y
 Vandervecken is known to work on at least (any OF1.3 switch, preferably with multi table support should work):
 
 * Corsa DP6420
-* NoviFlow 1132 and 1128
+* NoviFlow 1132 and 1248
 * Pica8 3290, 3780, 2.6 and above
 
 ## Projects and publications
