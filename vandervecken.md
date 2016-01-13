@@ -1,6 +1,6 @@
 # Vandervecken
 
-Vandervecken is a branch of RouteFlow, intended for prototyping SDN concepts running on commercially available OpenFlow hardware (specifically, with OpenFlow 1.3 and multi table support). Because the priority is running on hardware, and on running in networks that carry actual routable traffic, Vandervecken may not have all the experimental features of the main branch.
+Vandervecken is a branch of RouteFlow, intended for prototyping SDN concepts running on commercially available OpenFlow hardware (specifically, with OpenFlow 1.3 and multi table support). Because the priority is running on hardware, and on running in networks that carry actual routable traffic, Vandervecken may not have all the experimental features of the main branch. Vandervecken supports IPv6 and VLANs as well as any routing protocol Quagga (or routing stacks that run on Linux and manipulate the routing table) supports.
 
 ## Where to get Vandervecken
 
